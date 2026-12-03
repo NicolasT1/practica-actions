@@ -1,0 +1,31 @@
+name: triggers
+on:
+  push:
+    branches: ['main', 'releases/**']
+  pull_request:
+    types: [opened, labeled, synchronize]
+    branches: [main]
+  issues:
+    types: [opened, edited, closed]
+  workflow_dispatch:
+    inputs:
+      alerta:
+        description: 'nivel'
+        required: true
+        default: medio
+        type: choice
+        options: [bajo, medio, alto]
+  schedule:
+    - cron: '30 5 * * 1'
+jobs:
+  mostrar-evento:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Que evento me disparo
+        run: echo "Evento ${{ github.event_name }}"
+      - name: Solo si fue manual
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        run: echo "Nivel de alerta ${{ inputs.alerta }}"
+      - name: Solo si fue un issue
+        if: ${{ github.event_name == 'issues' }}
+        run: echo "Issue #${{ github.event.issue.number }} accion ${{ github.event.action }}"
