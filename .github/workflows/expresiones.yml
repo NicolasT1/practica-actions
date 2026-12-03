@@ -1,0 +1,41 @@
+name: expresiones
+on:
+  workflow_dispatch:
+    inputs:
+      edad:
+        description: 'Edad'
+        required: true
+        type: number
+      nombre:
+        description: 'Tu nombre'
+        required: true
+        default: 'Juan'
+        type: string
+env:
+  texto: ${{ 'Hola' }}
+  entero: ${{ 711 }}
+  booleano: ${{ false }}
+jobs:
+  mayor:
+    if: ${{ inputs.edad >= 18 }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ inputs.nombre }} es mayor de edad"
+  menor:
+    if: ${{ inputs.edad < 18 }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ inputs.nombre }} es menor de edad"
+  funciones:
+    runs-on: ubuntu-latest
+    steps:
+      - name: contains
+        if: ${{ contains(inputs.nombre, 'a') }}
+        run: echo "El nombre contiene la letra a"
+      - name: operadores && y !=
+        if: ${{ inputs.edad > 0 && inputs.nombre != '' }}
+        run: echo "Datos validos"
+      - name: literales
+        run: echo "${{ env.texto }} entero=${{ env.entero }} booleano=${{ env.booleano }}"
+      - name: toJSON
+        run: echo '${{ toJSON(inputs) }}'
