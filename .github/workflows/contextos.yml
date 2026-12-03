@@ -1,0 +1,30 @@
+name: contextos
+on: [push, workflow_dispatch]
+env:
+  CURSO: Soluciones Moviles II
+jobs:
+  mostrar-contextos:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Contexto github
+        run: |
+          echo "Usuario: ${{ github.actor }}"
+          echo "Repo: ${{ github.repository }}"
+          echo "Rama: ${{ github.ref_name }}"
+          echo "Evento: ${{ github.event_name }}"
+      - name: Contexto runner
+        run: echo "SO ${{ runner.os }}"
+      - name: Contexto env
+        run: echo "Curso ${{ env.CURSO }}"
+      - name: Contexto job
+        run: echo "Estado ${{ job.status }}"
+      - name: Generar salida
+        id: paso1
+        run: echo "mensaje=Hola desde el paso 1" >> $GITHUB_OUTPUT
+      - name: Contexto steps
+        run: echo "${{ steps.paso1.outputs.mensaje }}"
+  check-main:
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Desplegando en la rama $GITHUB_REF"
